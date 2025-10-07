@@ -1,11 +1,4 @@
 import './style.css';
+import { takeInput } from './modules/input.js';
 
-import { displayCurrent } from './modules/display.js';
-
-const userForm = document.querySelector('form');
-const userInput = document.querySelector('#search');
-
-userForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    displayCurrent(userInput.value);
-});
+takeInput();

@@ -10,7 +10,6 @@ const displayCurrent = async (value) => {
     const currentData = await processData(value);
     currentTemp.textContent = currentData.current.temp + ' Fahrenheit';
     currentCond.textContent = currentData.current.conditions;
-    currentWind.textContent = currentData.current.windspeed;
     currentDesc.textContent = currentData.description;
 }
 
