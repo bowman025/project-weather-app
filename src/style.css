@@ -58,7 +58,6 @@ body {
   width: 100vw;
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
   align-items: center;
   padding: 10px;
   background-color: rgb(192, 221, 238);
@@ -73,18 +72,35 @@ header {
 
 .content {
   flex-grow: 1;
+  margin: 10px;
+  padding: 10px
 }
 
-.forecast {
+.forecast,
+.hours {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  border: 1px solid red;
   margin: 10px;
   padding: 10px;
+  border: 1px solid rgb(109, 0, 199);
+  border-radius: 10px;
+  
 }
 
 .day {
   margin: 10px;
   padding: 10px;
+  border: 1px solid white;
+  border-radius: 10px;
+  background-color: rgb(172, 215, 240);
+}
+
+.hour {
+  flex-grow: 1;
+  margin: 4px;
+  padding: 4px;
+  border: 1px solid white;
+  border-radius: 8px;
+  background-color: rgb(172, 215, 240);
 }

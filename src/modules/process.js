@@ -16,7 +16,7 @@ const processData = async (location) => {
         location: capitalizeLocation(dataObject.resolvedAddress),
         current: dataObject.currentConditions,
         description: dataObject.description,
-        forecast: [dataObject.days[0], dataObject.days[1], dataObject.days[2], dataObject.days[3], dataObject.days[4]]
+        forecast: [dataObject.days[0], dataObject.days[1], dataObject.days[2], dataObject.days[3], dataObject.days[4], dataObject.days[5]]
     }
     const processForecast = () => {
         const keysToKeep = ['conditions', 'datetime', 'feelslike', 'hours', 'humidity', 'icon', 'pressure', 'sunrise', 'sunset', 'temp', 'uvindex', 'windspeed'];
