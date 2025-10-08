@@ -1,6 +1,7 @@
 import { processData } from './process.js';
 
 const content = document.querySelector('.content');
+const main = document.querySelector('.main');
 const location = document.querySelector('.location');
 const currentWeather = document.querySelector('.current');
 
@@ -36,15 +37,18 @@ const displayCurrent = async (weather) => {
     image.src = weatherImg.default;
     image.alt = 'Weather icon';
     image.style.display = 'block';
-    image.style.maxHeight = '96px';
-    image.style.maxWidth = '128px';
+    image.style.maxHeight = '140px';
+    image.style.maxWidth = '180px';
+    currentWeather.style.border = '1px solid rgb(109, 0, 199)';
+    currentWeather.style.borderRadius = '10px';
 }
 
 const displayForecast = async (weather) => {
     forecastDays.replaceChildren();
+    forecastHours.remove();
     for(let i = 0; i < weather.forecast.length; i++) {
-        const day = document.createElement('div');
-        day.classList.add('day');
+        const dayDiv = document.createElement('div');
+        dayDiv.classList.add('day');
         const dateTime = document.createElement('p');
         dateTime.textContent = weather.forecast[i].datetime;
         const temp = document.createElement('p');
@@ -60,24 +64,23 @@ const displayForecast = async (weather) => {
         imageForecast.style.display = 'block';
         imageForecast.style.maxHeight = '64px';
         imageForecast.style.maxWidth = '96px';
-        day.replaceChildren(dateTime, temp, feelsLike, cond, imageForecast);
-        day.addEventListener('click', () => {
+        dayDiv.replaceChildren(dateTime, temp, feelsLike, cond, imageForecast);
+        dayDiv.addEventListener('click', () => {
             displayHours(weather, i);
         });
-        forecastDays.appendChild(day);
+        forecastDays.appendChild(dayDiv);
     }
-    content.appendChild(forecastDays);
+    main.appendChild(forecastDays);
 }
 
 const displayHours = async (weather, i) => {
-    console.log(i);
     forecastHours.replaceChildren();
     const hours = weather.forecast[i].hours;
     for (let i = 0; i < hours.length; i++) {
         const hoursDiv = document.createElement('div');
         hoursDiv.classList.add('hour');
         const dateTime = document.createElement('p');
-        dateTime.textContent = hours[i].datetime;
+        dateTime.textContent = hours[i].datetime.slice(0, -3);
         const cond = document.createElement('p');
         cond.textContent = hours[i].conditions;
         const temp = document.createElement('p');
@@ -87,9 +90,11 @@ const displayHours = async (weather, i) => {
         imageHours.src = hourWeatherImg.default;
         imageHours.alt = 'Weather icon';
         imageHours.style.display = 'block';
-        imageHours.style.maxHeight = '24px';
-        imageHours.style.maxWidth = '32px';
-        hoursDiv.replaceChildren(dateTime, temp, cond, imageHours);
+/*         imageHours.style.maxHeight = 'auto';
+        imageHours.style.maxWidth = 'auto'; */
+        const hoursText = document.createElement('div');
+        hoursText.replaceChildren(dateTime, temp, cond);
+        hoursDiv.replaceChildren(hoursText, imageHours);
         forecastHours.append(hoursDiv);
     }
     content.appendChild(forecastHours);
