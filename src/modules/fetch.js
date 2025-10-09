@@ -1,4 +1,4 @@
-const fetchLocation = async (location) => {
+const fetchData = async (location) => {
     try {
         const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=2CAPVWJH8NDD2SMSHUZZU8V4B`);
         const unprocessedData = await response.json();
@@ -9,4 +9,4 @@ const fetchLocation = async (location) => {
     }
 }
 
-export { fetchLocation };
+export { fetchData };

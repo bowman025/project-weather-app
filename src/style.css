@@ -65,7 +65,7 @@ body {
 
 header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
   width: 100%;
   background-color: rgb(130, 145, 177);
@@ -73,55 +73,67 @@ header {
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
-  margin: 10px;
-  padding: 10px;
+  margin: 6px;
+  padding: 6px;
 }
 
 .main {
   display: flex;
-  justify-content: space-between;
 }
 
 .current {
-  flex: 1 1 200px;
+  flex: 1 1 auto;
   display: flex;
-  /* width: 40%; */
-  margin: 10px;
-  padding: 10px;
-  background-color: rgb(172, 215, 240);
+  margin: 6px;
+  padding: 6px;
+  overflow: hidden;
+}
+.current-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
 }
 
 .forecast {
+  flex: 1 1 auto;
   display: flex;
   justify-content: space-around;
   align-items: stretch;
-  margin: 10px;
-  padding: 10px;
+  margin: 6px;
+  padding: 6px;
   border: 1px solid rgb(109, 0, 199);
   border-radius: 10px;
+  overflow: hidden;
 }
 
 .day {
-  margin: 10px;
-  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20%;
+  margin: 6px;
+  padding: 6px;
   border: 1px solid white;
   border-radius: 10px;
   background-color: rgb(172, 215, 240);
 }
 
 .hours {
-  /* width: 100%; */
   display: flex;
-  align-items: stretch;
-  overflow: auto;
-  margin: 10px;
-  padding: 10px;
+  margin: 6px;
+  padding: 6px;
   border: 1px solid rgb(109, 0, 199);
   border-radius: 10px;
 }
 
 .hour {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* flex-wrap: nowrap; */
   margin: 4px;
   padding: 4px;
   border: 1px solid white;

@@ -1,7 +1,7 @@
-import { fetchLocation } from './fetch.js';
+import { fetchData } from './fetch.js';
 
 const processData = async (location) => {
-    const dataObject = await fetchLocation(location);
+    const dataObject = await fetchData(location);
     const capitalizeLocation = (location) => {
         const userLocation = location.split(' ');
         const capitalizedLocation = userLocation.map(word => {
@@ -45,7 +45,27 @@ const processData = async (location) => {
         current: current,
         description: weatherUnprocessed.description,
         forecast: forecast,
-        location: weatherUnprocessed.location
+        location: weatherUnprocessed.location,
+        changeToCelsius() {
+            weatherProcessed.current.temp = Math.round(((weatherProcessed.current.temp - 32) * 5/9) * 10) / 10;
+            weatherProcessed.current.feelslike = Math.round(((weatherProcessed.current.feelslike - 32) * 5/9) * 10) / 10;
+            for(let i = 0; i < weatherProcessed.forecast.length; i++) {
+                weatherProcessed.forecast[i].temp = Math.round(((weatherProcessed.forecast[i].temp - 32) * 5/9) * 10) / 10;
+                for (let j = 0; j < weatherProcessed.forecast[i].hours.length; j++) {
+                    weatherProcessed.forecast[i].hours[j].temp = Math.round(((weatherProcessed.forecast[i].hours[j].temp - 32) * 5/9) * 10) / 10;
+                }
+            }
+        },
+        changeToFahrenheit() {
+            weatherProcessed.current.temp = Math.round(((weatherProcessed.current.temp * 9/5) + 32) * 10) / 10;
+            weatherProcessed.current.feelslike = Math.round(((weatherProcessed.current.feelslike * 9/5) + 32) * 10) / 10;
+            for(let i = 0; i < weatherProcessed.forecast.length; i++) {
+                weatherProcessed.forecast[i].temp = Math.round(((weatherProcessed.forecast[i].temp * 9/5) + 32) * 10) / 10;
+                for (let j = 0; j < weatherProcessed.forecast[i].hours.length; j++) {
+                    weatherProcessed.forecast[i].hours[j].temp = Math.round(((weatherProcessed.forecast[i].hours[j].temp * 9/5) + 32) * 10) / 10;
+                }
+            }
+        }
     }
     console.log(weatherProcessed);
     return weatherProcessed;
