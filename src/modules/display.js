@@ -14,6 +14,16 @@ forecastDays.classList.add('forecast');
 const forecastHours = document.createElement('div');
 forecastHours.classList.add('hours');
 
+let tempButtonListener = false;
+const attachListener = (weather) => {
+    if(!tempButtonListener) {
+        console.log('listener attached')
+        tempButton.addEventListener('click', changeTemp(weather));
+        tempButtonListener = true;
+    }
+    console.log(tempButtonListener);
+}
+
 const display = async (value) => {
     const weather = await processData(value);
     console.log('hello 0', tempButton.getAttribute('temp'));
@@ -30,7 +40,8 @@ const display = async (value) => {
     location.textContent = weather.location;
     displayCurrent(weather);
     displayForecast(weather);
-    tempButton.addEventListener('click', changeTemp(weather));
+    displayHours(weather, 0);
+    attachListener(weather);
 }
 
 const displayCurrent = async (weather) => {
@@ -123,7 +134,7 @@ const displayHours = async (weather, i) => {
     content.appendChild(forecastHours);
 }
 
-/* const changeTemp = (weather) => {
+const changeTemp = (weather) => {
     return () => {
         console.log('hello 1', tempButton.getAttribute('temp'));
         if(tempButton.getAttribute('temp') === 'celsius') {
@@ -150,6 +161,6 @@ const displayHours = async (weather, i) => {
             console.log('hello 3', tempButton.getAttribute('temp'));
         }
     }
-} */
+}
 
 export { display };
