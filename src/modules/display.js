@@ -25,7 +25,9 @@ const attachListener = (weather) => {
 }
 
 const display = async (value) => {
+    document.querySelector('#loading-overlay').classList.add('show');
     const weather = await processData(value);
+    document.querySelector('#loading-overlay').classList.remove('show');
     console.log('hello 0', tempButton.getAttribute('temp'));
     if(tempButton.getAttribute('temp') === null) {
         console.log('no temp attribute');

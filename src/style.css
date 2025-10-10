@@ -76,12 +76,14 @@ header {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  width: 100%;
   margin: 6px;
   padding: 6px;
 }
 
 .main {
   display: flex;
+  margin: 10px
 }
 
 .current {
@@ -110,10 +112,10 @@ header {
 }
 
 .day {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 20%;
   margin: 6px;
   padding: 6px;
   border: 1px solid white;
@@ -123,17 +125,19 @@ header {
 
 .hours {
   display: flex;
-  margin: 6px;
+  justify-content: space-evenly;
+  overflow: auto;
+  margin: 16px;
   padding: 6px;
   border: 1px solid rgb(109, 0, 199);
   border-radius: 10px;
 }
 
 .hour {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* flex-wrap: nowrap; */
   margin: 4px;
   padding: 4px;
   border: 1px solid white;
@@ -146,4 +150,41 @@ footer {
   background-color: rgb(130, 145, 177);
   padding: 10px;
   text-align: center;
+}
+
+#loading-overlay {
+  position: fixed; /* Position fixed to cover the entire viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+  z-index: 9999; /* Ensure it's on top of other content */
+  display: flex; /* Use flexbox to center the spinner */
+  justify-content: center;
+  align-items: center;
+  visibility: hidden; /* Hidden by default */
+  opacity: 0; /* Fully transparent by default */
+  transition: opacity 0.3s ease, visibility 0.3s ease; /* Smooth transition for showing/hiding */
+}
+
+/* Example spinner styling (you can use images or CSS-only spinners) */
+.spinner {
+  border: 4px solid #f3f3f3; /* Light grey */
+  border-top: 4px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite; /* Animation for spinning */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Class to show the overlay */
+#loading-overlay.show {
+  visibility: visible;
+  opacity: 1;
 }
