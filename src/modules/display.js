@@ -4,11 +4,12 @@ import { format } from 'date-fns';
 const main = document.querySelector('.main');
 const location = document.querySelector('.location');
 const currentWeather = document.querySelector('.current');
+const currentImg = document.querySelector('.current-img');
 const tempButton = document.querySelector('.temp-button');
 
 const currentImage = document.createElement('img');
 currentImage.style.display = 'none';
-currentWeather.appendChild(currentImage);
+currentImg.appendChild(currentImage);
 const forecastDays = document.createElement('div');
 forecastDays.classList.add('forecast');
 const forecastHours = document.createElement('div');
@@ -25,25 +26,30 @@ const attachListener = (weather) => {
 }
 
 const display = async (value) => {
-    document.querySelector('#loading-overlay').classList.add('show');
-    const weather = await processData(value);
-    document.querySelector('#loading-overlay').classList.remove('show');
-    console.log('hello 0', tempButton.getAttribute('temp'));
-    if(tempButton.getAttribute('temp') === null) {
-        console.log('no temp attribute');
-        tempButton.setAttribute('temp', 'celsius');
-        weather.changeToCelsius();
-    } else if(tempButton.getAttribute('temp') === 'celsius') {
-        weather.changeToCelsius();
+    try {
+        document.querySelector('#loading-overlay').classList.add('show');
+        const weather = await processData(value);
+        document.querySelector('#loading-overlay').classList.remove('show');
+        if(tempButton.getAttribute('temp') === null) {
+            console.log('no temp attribute');
+            tempButton.setAttribute('temp', 'celsius');
+            weather.changeToCelsius();
+        } else if(tempButton.getAttribute('temp') === 'celsius') {
+            weather.changeToCelsius();
+        }
+        if(forecastHours.hasAttribute('dayID')) {
+            forecastHours.removeAttribute('dayID');
+        }
+        location.textContent = weather.location;
+        displayCurrent(weather);
+        displayForecast(weather);
+        displayHours(weather, 0);
+        attachListener(weather);
+    } catch (error) {
+        console.log('display says error');
+        document.querySelector('#loading-overlay').classList.remove('show');
+        alert('Please add a valid location.');
     }
-    if(forecastHours.hasAttribute('dayID')) {
-        forecastHours.removeAttribute('dayID');
-    }
-    location.textContent = weather.location;
-    displayCurrent(weather);
-    displayForecast(weather);
-    displayHours(weather, 0);
-    attachListener(weather);
 }
 
 const displayCurrent = async (weather) => {
@@ -65,13 +71,7 @@ const displayCurrent = async (weather) => {
     currentImage.src = weatherImg.default;
     currentImage.alt = 'Weather icon';
     currentImage.style.display = 'block';
-    // currentImage.style.maxHeight = '192px';
-    // currentImage.style.maxWidth = '256px';
-    // currentImage.style.minWidth = '10%';
-    // currentImage.style.maxWidth = '28%';
-    currentWeather.style.border = '1px solid rgb(109, 0, 199)';
-    currentWeather.style.borderRadius = '10px';
-    currentWeather.style.backgroundColor = 'rgb(172, 215, 240)';
+    currentWeather.style.display = 'flex';
 }
 
 const displayForecast = async (weather) => {
