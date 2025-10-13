@@ -1,6 +1,6 @@
 import { processData } from './process.js';
+import { format } from 'date-fns';
 
-const content = document.querySelector('.content');
 const main = document.querySelector('.main');
 const location = document.querySelector('.location');
 const currentWeather = document.querySelector('.current');
@@ -52,21 +52,23 @@ const displayCurrent = async (weather) => {
     const currentCond = document.querySelector('.current-cond');
     const currentDesc = document.querySelector('.current-desc');
     const current = weather.current;
-    currentDesc.textContent = weather.description;
+    currentDesc.textContent =`Forecast: ${weather.description}`;
     if(tempButton.getAttribute('temp') === 'celsius') {
-        currentTemp.textContent = current.temp + ' ℃';
-        currentFeels.textContent = `Feels like ${current.feelslike} ℃`;
+        currentTemp.textContent = 'Temperature: ' + current.temp + ' ℃';
+        currentFeels.textContent = `Feels like: ${current.feelslike} ℃`;
     } else if(tempButton.getAttribute('temp') === 'fahrenheit') {
-        currentTemp.textContent = current.temp + ' ℉';
-        currentFeels.textContent = `Feels like ${current.feelslike} ℉`;
+        currentTemp.textContent = 'Temperature: ' + current.temp + ' ℉';
+        currentFeels.textContent = `Feels like: ${current.feelslike} ℉`;
     }
-    currentCond.textContent = current.conditions;
+    currentCond.textContent = 'Conditions: ' + current.conditions;
     const weatherImg = await import(`../assets/imgs/weather/${weather.current.icon}.svg`);
     currentImage.src = weatherImg.default;
     currentImage.alt = 'Weather icon';
     currentImage.style.display = 'block';
-    currentImage.style.maxHeight = '192px';
-    currentImage.style.maxWidth = '256px';
+    // currentImage.style.maxHeight = '192px';
+    // currentImage.style.maxWidth = '256px';
+    // currentImage.style.minWidth = '10%';
+    // currentImage.style.maxWidth = '28%';
     currentWeather.style.border = '1px solid rgb(109, 0, 199)';
     currentWeather.style.borderRadius = '10px';
     currentWeather.style.backgroundColor = 'rgb(172, 215, 240)';
@@ -79,7 +81,8 @@ const displayForecast = async (weather) => {
         const dayDiv = document.createElement('div');
         dayDiv.classList.add('day');
         const dateTime = document.createElement('p');
-        dateTime.textContent = weather.forecast[i].datetime;
+        dateTime.classList.add('forecast-datetime');
+        dateTime.textContent = format(new Date(weather.forecast[i].datetime), 'do MMMM');
         const temp = document.createElement('p');
         if(tempButton.getAttribute('temp') === 'celsius') {
             temp.textContent = `${weather.forecast[i].temp} ℃`;
@@ -93,8 +96,8 @@ const displayForecast = async (weather) => {
         imageForecast.src = weatherImg.default;
         imageForecast.alt = 'Weather icon';
         imageForecast.style.display = 'block';
-        imageForecast.style.maxHeight = '64px';
-        imageForecast.style.maxWidth = '96px';
+        // imageForecast.style.maxHeight = '64px';
+        // imageForecast.style.maxWidth = '96px';
         const dayText = document.createElement('div');
         dayText.classList.add('day-text');
         dayText.replaceChildren(dateTime, temp, cond);
@@ -133,7 +136,7 @@ const displayHours = async (weather, i) => {
         forecastHours.append(hoursDiv);
     }
     forecastHours.setAttribute('dayID', `${dayID}`);
-    content.appendChild(forecastHours);
+    main.appendChild(forecastHours);
 }
 
 const changeTemp = (weather) => {

@@ -11,23 +11,33 @@
         <form novalidate>
         <label for="search">Location:</label>
         <input type="text" name="search" id="search">
-        <button type="submit">Search</button>
+        <button type="submit" class="search-button"><img src="./assets/imgs/magnify.svg" alt="Search"></button>
         </form>
-        <button class="temp-button">F or C</button>
+        <div class="temp-change">
+            <span class="temp-temp">℉</span>
+            <label class="switch">
+                <input type="checkbox" checked class="temp-button">
+                <span class="slider round"></span>
+            </label>
+            <span class="temp-temp">℃</span>
+        </div>
     </header>
     <div class="content">
         <div id="loading-overlay">
             <div class="spinner"></div> 
         </div>
         <div class="main">
+            <h2 class="location"></h2>
             <div class="current">
                 <div class="current-text">
-                    <h2 class="location"></h2>
-                    <p class="current-temp"></p>
-                    <p class="current-feels"></p>
-                    <p class="current-cond"></p>
-                    <p class="current-wind"></p>
-                    <p class="current-desc"></p>
+                    <div class="current-text-1">
+                        <p class="current-temp"></p>
+                        <p class="current-feels"></p>
+                        <p class="current-cond"></p>
+                    </div>
+                    <div class="current-text-2">
+                        <p class="current-desc"></p>
+                    </div>
                 </div>
             </div>
         </div>
