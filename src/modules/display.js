@@ -48,7 +48,7 @@ const display = async (value) => {
     } catch (error) {
         console.log('display says error');
         document.querySelector('#loading-overlay').classList.remove('show');
-        alert('Please add a valid location.');
+        alert('Please enter a valid location.');
     }
 }
 
@@ -96,8 +96,6 @@ const displayForecast = async (weather) => {
         imageForecast.src = weatherImg.default;
         imageForecast.alt = 'Weather icon';
         imageForecast.style.display = 'block';
-        // imageForecast.style.maxHeight = '64px';
-        // imageForecast.style.maxWidth = '96px';
         const dayText = document.createElement('div');
         dayText.classList.add('day-text');
         dayText.replaceChildren(dateTime, temp, cond);
