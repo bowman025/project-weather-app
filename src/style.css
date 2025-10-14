@@ -269,7 +269,7 @@ input:checked + .slider:before {
   background-color: var(--primary-color);
   overflow: auto;
   scrollbar-width: auto;
-  scrollbar-color: var(--primary-color) var(--tertiary-color);
+  scrollbar-color: var(--tertiary-color) var(--primary-color);
   cursor: pointer;
 }
 
@@ -299,7 +299,7 @@ input:checked + .slider:before {
   justify-content: space-evenly;
   overflow: auto;
   scrollbar-width: auto;
-  scrollbar-color: var(--primary-color) var(--tertiary-color);
+  scrollbar-color: var(--tertiary-color) var(--primary-color);
   margin: 6px;
   padding: 6px;
   border-radius: 10px;
